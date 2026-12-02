@@ -44,18 +44,21 @@ class controlmenu extends controlmenu_base {
     /**
      * Generate the edit control items of a course module.
      *
-     * This method uses course_get_cm_edit_actions function to get the cm actions.
+     * This method uses the get_cm_control_items method to get the cm actions.
      * However, format plugins can override the method to add or remove elements
      * from the menu.
      *
-     * @return array of edit control items
+     * It replaces the deprecated course_get_cm_edit_actions function and the
+     * deprecated cm_control_items() method used before Moodle 5.0.
+     *
+     * @return array|null of edit control items
      * @throws \coding_exception
      * @throws \core\exception\moodle_exception
      * @throws \dml_exception
      */
-    protected function cm_control_items(): array {
+    public function get_cm_control_items(): ?array {
         $modcontext = context_module::instance($this->mod->id);
-        $editactions = parent::cm_control_items();
+        $editactions = parent::get_cm_control_items();
 
         if (has_capability('moodle/course:manageactivities', $modcontext)) {
             $url = $modcontext->get_url();
@@ -80,7 +83,7 @@ class controlmenu extends controlmenu_base {
                 $swapicon = 'i/checkedcircle';
             }
 
-            $editactions[] = new action_menu_link_secondary(
+            $editactions['ludilearn_gamify'] = new action_menu_link_secondary(
                 new moodle_url($url, ['id' => $this->mod->id, 'gamified' => !$gamified]),
                 $icon,
                 $str,
