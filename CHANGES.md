@@ -5,3 +5,4 @@ Version 1.2.4
   2. Fixed the "Gamify / Not gamify" action missing from the activity edit menu on Moodle 5.x.
   3. Added Moodle 5.3 linear navigation support: sticky "Previous" / "Next" footer on activity pages.
   4. Added the linear navigation setting for the course format (Moodle 5.3+).
+  5. Update CI workflow.
