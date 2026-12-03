@@ -3,3 +3,5 @@ Version Information
 Version 1.2.4
   1. Updated the activity control menu to use the Moodle 5.0+ get_cm_control_items() API, replacing the deprecated course_get_cm_edit_actions() function.
   2. Fixed the "Gamify / Not gamify" action missing from the activity edit menu on Moodle 5.x.
+  3. Added Moodle 5.3 linear navigation support: sticky "Previous" / "Next" footer on activity pages.
+  4. Added the linear navigation setting for the course format (Moodle 5.3+).
