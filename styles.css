@@ -1094,7 +1094,8 @@
 .format-ludilearn .cm-nogamified,
 .format-ludilearn .cm-progress,
 .format-ludilearn .cm-ranking,
-.format-ludilearn .cm-score {
+.format-ludilearn .cm-score,
+.format-ludilearn .cm-timer {
     position: relative;
 }
 .format-ludilearn .btn {

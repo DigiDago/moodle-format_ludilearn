@@ -24,7 +24,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version = 2026120400; // The current plugin version (Date: YYYYMMDDXX).
+$plugin->version = 2026120401; // The current plugin version (Date: YYYYMMDDXX).
 $plugin->component = 'format_ludilearn';
 $plugin->release = '1.2.4';
 $plugin->requires = 2022041900;

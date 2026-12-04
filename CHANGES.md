@@ -7,3 +7,4 @@ Version 1.2.4
   4. Added the linear navigation setting for the course format (Moodle 5.3+).
   5. Update CI workflow.
   6. Fixed the Avatar game element on Moodle 5.3: replaced the deprecated core/modal_factory AMD module with core/modal.
+  7. Fixed the timer penalties badge position on Moodle 5.x: Bootstrap 5 no longer gives grid columns a positioning context, so .cm-timer now explicitly establishes one.
