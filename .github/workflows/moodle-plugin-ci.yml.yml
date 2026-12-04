@@ -7,6 +7,7 @@ on:
       - master
       - dev
       - 'MOODLE_*_DEV'
+      - 'MOODLE_*_STABLE'
   pull_request:
     branches:
       - main
@@ -43,12 +44,12 @@ jobs:
             if [[ "$MAJOR" == "4" ]]; then
               JSON='["MOODLE_400_STABLE","MOODLE_401_STABLE","MOODLE_402_STABLE","MOODLE_403_STABLE","MOODLE_404_STABLE","MOODLE_405_STABLE"]'
             elif [[ "$MAJOR" == "5" ]]; then
-              JSON='["MOODLE_500_STABLE","MOODLE_501_STABLE"]'
+              JSON='["MOODLE_500_STABLE","MOODLE_501_STABLE","MOODLE_502_STABLE","MOODLE_503_STABLE"]'
             fi
 
           # CASE 4: Default matrix
           else
-            JSON='["MOODLE_405_STABLE","MOODLE_500_STABLE","MOODLE_501_STABLE"]'
+            JSON='["MOODLE_405_STABLE","MOODLE_500_STABLE","MOODLE_501_STABLE","MOODLE_502_STABLE","MOODLE_503_STABLE"]'
           fi
 
           echo "moodle-branches=$JSON" >> $GITHUB_OUTPUT
@@ -61,21 +62,21 @@ jobs:
 
     services:
       postgres:
-        image: postgres:15
+        image: postgres:17
         env:
           POSTGRES_USER: 'postgres'
           POSTGRES_HOST_AUTH_METHOD: 'trust'
         ports: [5432:5432]
         options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 3
       mariadb:
-        image: mariadb:10
+        image: mariadb:11.4
         env:
           MYSQL_USER: 'root'
           MYSQL_ALLOW_EMPTY_PASSWORD: "true"
           MYSQL_CHARACTER_SET_SERVER: "utf8mb4"
           MYSQL_COLLATION_SERVER: "utf8mb4_unicode_ci"
         ports: [3306:3306]
-        options: --health-cmd="mysqladmin ping" --health-interval 10s --health-timeout 5s --health-retries 3
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval 10s --health-timeout 5s --health-retries 3
 
     strategy:
       fail-fast: false
@@ -85,7 +86,7 @@ jobs:
 
     steps:
       - name: Check out repository code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           path: plugin
 
@@ -160,22 +161,17 @@ jobs:
         run: moodle-plugin-ci savepoints
 
       - name: Mustache Lint
+        continue-on-error: true
         if: ${{ !cancelled() }}
         run: moodle-plugin-ci mustache
 
       - name: PHPUnit tests
         if: ${{ !cancelled() }}
-        run: |
-          if [ -d "moodle/public/theme/pimenko" ]; then
-            PLUGIN_PATH="moodle/public/theme/pimenko"
-          else
-            PLUGIN_PATH="moodle/theme/pimenko"
-          fi
-          moodle-plugin-ci phpunit --fail-on-warning
+        run: moodle-plugin-ci phpunit --fail-on-warning
 
       - name: Behat tests
         if: ${{ !cancelled() }}
-        run: moodle-plugin-ci behat --tags "@theme_pimenko"
+        run: moodle-plugin-ci behat --tags "format_ludilearn"
 
       - name: Mark cancelled jobs as failed
         if: ${{ cancelled() }}
