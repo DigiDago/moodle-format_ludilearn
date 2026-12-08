@@ -468,7 +468,7 @@ class ranking extends game_element {
             UserScores AS (
                 SELECT
                     a.userid,
-                    cmu.value as score
+                    CAST(cmu.value AS DECIMAL(10,5)) as score
                 FROM {format_ludilearn_attributio} a
                 INNER JOIN {user} u ON a.userid = u.id
                 INNER JOIN {format_ludilearn_cm_user} cmu ON a.id = cmu.attributionid
@@ -568,7 +568,7 @@ class ranking extends game_element {
                 UserScores AS (
                     SELECT
                         a.userid,
-                        cmu.value as score
+                        CAST(cmu.value AS DECIMAL(10,5)) as score
                     FROM {format_ludilearn_attributio} a
                     INNER JOIN {user} u ON a.userid = u.id
                     INNER JOIN {format_ludilearn_cm_user} cmu ON a.id = cmu.attributionid
@@ -663,7 +663,7 @@ class ranking extends game_element {
         $sql = "WITH UserScores AS (
                     SELECT
                         a.userid,
-                        SUM(CAST(cmu.value AS DECIMAL(10,2))) as total_score
+                        SUM(CAST(cmu.value AS DECIMAL(10,5))) as total_score
                     FROM {format_ludilearn_attributio} a
                     LEFT JOIN {format_ludilearn_cm_user} cmu ON a.id = cmu.attributionid
                     WHERE a.gameelementid = :gameelementid
@@ -766,7 +766,7 @@ class ranking extends game_element {
             $sql = "WITH UserScores AS (
                         SELECT
                             a.userid,
-                            SUM(CAST(cmu.value AS DECIMAL(10,2))) as total_score
+                            SUM(CAST(cmu.value AS DECIMAL(10,5))) as total_score
                         FROM {format_ludilearn_attributio} a
                         LEFT JOIN {format_ludilearn_cm_user} cmu ON a.id = cmu.attributionid
                         WHERE a.gameelementid = :gameelementid

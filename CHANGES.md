@@ -8,3 +8,4 @@ Version 1.2.4
   5. Update CI workflow.
   6. Fixed the Avatar game element on Moodle 5.3: replaced the deprecated core/modal_factory AMD module with core/modal.
   7. Fixed the timer penalties badge position on Moodle 5.x: Bootstrap 5 no longer gives grid columns a positioning context, so .cm-timer now explicitly establishes one.
+  8. Fixed Ranking game element: scores are now treated as numeric values instead of as strings before ranking.
