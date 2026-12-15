@@ -21,8 +21,8 @@
  * @author      Jordan Kesraoui
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-define(['jquery', 'core/ajax', 'core/templates', 'core/str', 'core/modal_factory', 'core/modal_events', 'core/notification'],
-    ($, Ajax, Templates, Str, ModalFactory, ModalEvents, Notification) => {
+define(['jquery', 'core/ajax', 'core/templates', 'core/str', 'core/modal', 'core/modal_events', 'core/notification'],
+    ($, Ajax, Templates, Str, Modal, ModalEvents, Notification) => {
         let COURSE_ID = 0;
         let SECTION_ID = 0;
         let INVENTORY = [];
@@ -111,7 +111,7 @@ define(['jquery', 'core/ajax', 'core/templates', 'core/str', 'core/modal_factory
          */
         let createModal = async() => {
             const bodyContent = await Templates.render('format_ludilearn/avatar/items', {inventory: INVENTORY});
-            const modal = await ModalFactory.create({
+            const modal = await Modal.create({
                 title: Str.get_string('inventory', 'format_ludilearn'),
                 body: bodyContent,
                 footer: '',
